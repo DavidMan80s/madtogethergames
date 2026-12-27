@@ -43,6 +43,13 @@ img, svg { display: block; max-width: 100%; height: auto; }
     drop-shadow(0 5px var(--contour)) drop-shadow(0 -5px var(--contour));
 }
 
+/* Games with real artwork: cover beside the text, screenshots underneath. */
+.game--white { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
+.cover, .shots img { width: 100%; border: 6px solid var(--ink); border-radius: 1rem; }
+.shots { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.shots img { border-width: 4px; border-radius: .75rem; }
+.info p { margin: 1.25rem 0 0; max-width: 36rem; }
+
 h2 {
   font: 900 clamp(1.75rem, 5vw, 3.75rem)/1.05 Unbounded, Rubik, system-ui, sans-serif;
   text-wrap: balance;
@@ -70,10 +77,11 @@ h2 {
 .game--ink .stores a:hover { background: var(--cyan); color: var(--ink); }
 .stores a:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
 
-footer { padding: 2rem var(--gutter); text-align: center; }
+footer { padding: 2rem var(--gutter); border-top: 10px solid var(--ink); text-align: center; }
 
 @media (max-width: 44rem) {
-  .game, .game--ink { grid-template-columns: minmax(0, 1fr); }
+  .game, .game--ink, .game--white { grid-template-columns: minmax(0, 1fr); }
   .game--ink .art { order: 0; }
   .art { width: min(100%, 17rem); }
+  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 }

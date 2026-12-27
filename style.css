@@ -86,3 +86,31 @@ footer { padding: 2rem var(--gutter); border-top: 10px solid var(--ink); text-al
   .art { width: min(100%, 17rem); }
   .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 }
+
+.info .small { font-size: 1rem; }
+.small a, .policy a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.small a:focus-visible, .policy a:focus-visible, .bar a:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
+
+/* Policy pages: plain reading text under a slim logo bar. */
+.bar { background: var(--ink); color: var(--white); padding: 1rem var(--gutter); border-bottom: 10px solid var(--cyan); }
+.bar a { display: block; width: 9rem; margin-inline: auto; }
+.policy { max-width: 48rem; margin-inline: auto; padding: clamp(2rem, 6vw, 4rem) var(--gutter); font-weight: 400; line-height: 1.6; }
+.policy h1 { font: 900 clamp(1.5rem, 4.5vw, 2.5rem)/1.15 Unbounded, Rubik, system-ui, sans-serif; text-wrap: balance; }
+.policy h2 { margin-top: 2.5rem; font: 700 1.5rem/1.3 Rubik, system-ui, sans-serif; }
+.policy p, .policy ul, .policy ol { margin: 1rem 0 0; }
+.policy ul, .policy ol { padding-left: 1.5rem; }
+.policy li + li { margin-top: .5rem; }
+.wide { overflow-x: auto; margin-top: 1rem; }
+.policy table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: 1rem; }
+.policy th, .policy td { padding: .75rem .75rem .75rem 0; border-bottom: 2px solid var(--ink); text-align: left; vertical-align: top; }
+.policy th { font-weight: 700; }
+@media (max-width: 44rem) {
+  .policy table { min-width: 0; }
+  .policy tr:first-child { display: none; }
+  .policy tr { display: block; padding: 1rem 0; border-bottom: 2px solid var(--ink); }
+  .policy td { display: block; padding: 0; border: 0; }
+  .policy td:first-child { font-weight: 700; }
+  .policy td + td { margin-top: .4rem; }
+  .policy td:nth-child(2)::before { content: "What it's for: "; font-weight: 500; }
+  .policy td:nth-child(3)::before { content: "Where it goes: "; font-weight: 500; }
+}

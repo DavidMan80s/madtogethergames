@@ -1,0 +1,79 @@
+:root {
+  --ink: #0a0a0a;
+  --cyan: #00f5f5;
+  --white: #fff;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 500 1.125rem/1.5 Rubik, system-ui, sans-serif;
+}
+h1, h2, ul { margin: 0; padding: 0; }
+img, svg { display: block; max-width: 100%; height: auto; }
+
+/* White half, black half: the two controllers in the logo. */
+.hero {
+  background: linear-gradient(102deg, var(--white) 50%, var(--ink) calc(50% + 1px));
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter);
+}
+.hero img { width: min(100%, 38rem); margin-inline: auto; }
+
+.game {
+  --contour: var(--white);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 6rem);
+  padding: clamp(2.5rem, 6vw, 5rem) max(var(--gutter), calc((100% - 72rem) / 2));
+  border-top: 10px solid var(--ink);
+}
+.game--cyan { background: var(--cyan); }
+.game--ink { background: var(--ink); color: var(--white); --contour: var(--cyan); }
+.game--ink .art { order: 2; }
+.game--ink { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+
+.art {
+  width: 100%;
+  overflow: visible;
+  filter:
+    drop-shadow(5px 0 var(--contour)) drop-shadow(-5px 0 var(--contour))
+    drop-shadow(0 5px var(--contour)) drop-shadow(0 -5px var(--contour));
+}
+
+h2 {
+  font: 900 clamp(1.75rem, 5vw, 3.75rem)/1.05 Unbounded, Rubik, system-ui, sans-serif;
+  text-wrap: balance;
+}
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+  margin-top: 1.5rem;
+  list-style: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.stores a {
+  display: block;
+  padding: .7rem 1.25rem;
+  border: 4px solid var(--ink);
+  border-radius: .75rem;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+}
+.game--ink .stores a { border-color: var(--cyan); }
+.stores a:hover { background: var(--ink); color: var(--white); }
+.game--ink .stores a:hover { background: var(--cyan); color: var(--ink); }
+.stores a:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
+
+footer { padding: 2rem var(--gutter); text-align: center; }
+
+@media (max-width: 44rem) {
+  .game, .game--ink { grid-template-columns: minmax(0, 1fr); }
+  .game--ink .art { order: 0; }
+  .art { width: min(100%, 17rem); }
+}

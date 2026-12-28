@@ -42,6 +42,7 @@ img, svg { display: block; max-width: 100%; height: auto; }
 .shots { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .shots img { border-width: 4px; border-radius: .75rem; }
 h2 img { width: min(100%, 34rem); }
+h2 .lq-logo { width: min(100%, 24rem); }
 .info p { margin: 1.25rem 0 0; max-width: 36rem; }
 
 h2 {
